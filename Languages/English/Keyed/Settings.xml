@@ -19,6 +19,11 @@
   <FreeWillPerformanceSettings>Performance Settings</FreeWillPerformanceSettings>
   <FreeWillTickInterval>Update interval (ticks)</FreeWillTickInterval>
   <FreeWillTickIntervalLong>How often priorities are recalculated (in game ticks). Higher will drastically improve performance but might make updates a lot slower. Default: 4. Range: 1-60.</FreeWillTickIntervalLong>
+
+  <!-- Interface Settings -->
+  <FreeWillInterfaceSettings>Interface Settings</FreeWillInterfaceSettings>
+  <FreeWillShowPawnTab>Show free will tab on colonists</FreeWillShowPawnTab>
+  <FreeWillShowPawnTabLong>Shows the "Free will" tab in the colonist inspect pane, next to Gear and Health. Free will can still be toggled per colonist from the Work tab when this is off.</FreeWillShowPawnTabLong>
   
   <!-- Work Tab UI -->
   <FreeWillOpenSettings>Open FreeWill Settings</FreeWillOpenSettings>

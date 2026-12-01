@@ -30,6 +30,11 @@ namespace FreeWill
         {
             get
             {
+                FreeWill_ModSettings settings = LoadedModManager.GetMod<FreeWill_Mod>()?.GetSettings<FreeWill_ModSettings>();
+                if (settings != null && !settings.ShowPawnTab)
+                {
+                    return false;
+                }
                 Pawn pawn = GetCurrentPawn();
                 return pawn != null && pawn.IsColonistPlayerControlled;
             }

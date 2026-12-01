@@ -24,6 +24,7 @@ namespace FreeWill
         private const float ConsiderPlantsBlightedDefault = 1.0f;
         private const float ConsiderGauranlenPruningDefault = 1.0f;
         private const int TickIntervalDefault = 4;
+        private const bool ShowPawnTabDefault = true;
         
         private const bool UseDecayDeteriorationDefault = true;
         private const bool UseDecayRefuelDefault = true;
@@ -54,6 +55,7 @@ namespace FreeWill
         public bool UseDecayBlight = UseDecayBlightDefault;
         public bool UseDecayFire = UseDecayFireDefault;
         public bool UseDecayUnburied = UseDecayUnburiedDefault;
+        public bool ShowPawnTab = ShowPawnTabDefault;
 
         public Dictionary<string, float> globalWorkAdjustments;
         public Dictionary<string, int> globalWorkCaps;
@@ -133,6 +135,11 @@ namespace FreeWill
             {
                 TickInterval = TickIntervalDefault;
             }
+            ls.Gap(10.0f);
+
+            ls.Label("FreeWillInterfaceSettings".TranslateSimple());
+            ls.GapLine(10.0f);
+            ls.CheckboxLabeled("FreeWillShowPawnTab".TranslateSimple(), ref ShowPawnTab, "FreeWillShowPawnTabLong".TranslateSimple());
             ls.Gap(10.0f);
             ls.CheckboxLabeled("FreeWillUseDecayDeterioration".TranslateSimple(), ref UseDecayDeterioration, "FreeWillUseDecayDeteriorationLong".TranslateSimple());
             ls.CheckboxLabeled("FreeWillUseDecayRefuel".TranslateSimple(), ref UseDecayRefuel, "FreeWillUseDecayRefuelLong".TranslateSimple());
@@ -280,6 +287,7 @@ namespace FreeWill
             Scribe_Values.Look(ref UseDecayBlight, "freeWillUseDecayBlight", UseDecayBlightDefault, true);
             Scribe_Values.Look(ref UseDecayFire, "freeWillUseDecayFire", UseDecayFireDefault, true);
             Scribe_Values.Look(ref UseDecayUnburied, "freeWillUseDecayUnburied", UseDecayUnburiedDefault, true);
+            Scribe_Values.Look(ref ShowPawnTab, "freeWillShowPawnTab", ShowPawnTabDefault, true);
             if (globalWorkAdjustments == null)
             {
                 globalWorkAdjustments = new Dictionary<string, float>();
